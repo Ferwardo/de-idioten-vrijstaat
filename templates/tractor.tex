@@ -1,0 +1,96 @@
+
+\documentclass[10pt]{article}
+
+\usepackage[
+    paperwidth=240mm,
+    paperheight=304.8mm,
+    margin=20mm
+]{geometry}
+\linespread{1.1}
+
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fvextra}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{etoolbox}
+
+\usepackage{etoolbox}
+
+\setcounter{secnumdepth}{-1}
+
+\makeatletter
+
+\newcounter{sectionpage}
+\let\originalsection\section
+
+\renewcommand{\section}{%
+    \@ifstar{\sectionstar}{\sectionnostar}%
+}
+
+\newcommand{\sectionstar}[1]{%
+    \sectionbreak
+    \originalsection*{#1}%
+}
+
+\newcommand{\sectionnostar}[1]{%
+    \sectionbreak
+    \originalsection{#1}%
+}
+
+\newcommand{\sectionbreak}{%
+    \ifnum\value{sectionpage}>0
+        \clearpage
+    \fi
+    \stepcounter{sectionpage}%
+}
+
+\makeatother
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+}
+
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\pagestyle{empty}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{1em}{}
+
+\hypersetup{hidelinks}
+
+\begin{document}
+{
+  \centering
+  \vspace*{\fill}
+
+  {\Huge\bfseries Wetboek der Idioten\par}
+
+  \vspace{1cm}
+
+  {\Large Nederlandsche Editie \par}
+
+  \vspace*{\fill}
+}
+
+\tableofcontents
+
+$body$
+
+\end{document}
