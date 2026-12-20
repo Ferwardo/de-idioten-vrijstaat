@@ -7,6 +7,9 @@
 # Generated files
 .docusaurus
 .cache-loader
+document.json
+*.prn
+combined.md
 
 # Misc
 .DS_Store
